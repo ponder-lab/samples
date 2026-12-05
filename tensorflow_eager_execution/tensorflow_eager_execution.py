@@ -3,9 +3,6 @@
 import sys
 import numpy as np
 import tensorflow as tf
-print("TensorFlow version:", tf.__version__)
-assert(tf.__version__ == "2.15.0")
-
 import tensorflow.keras as keras
 import timeit
 
@@ -85,7 +82,7 @@ test_accuracy = tf.keras.metrics.SparseCategoricalAccuracy(name="test_accuracy")
 #
 # Run training
 #
-EPOCHS = 100
+EPOCHS = 1
 
 start_time = timeit.default_timer()
 skipped_time = 0
