@@ -3,7 +3,6 @@
 import numpy as np
 import tensorflow as tf
 
-@tf.function
 def my_conv2d(inputs, w, b, kernel_size, strides, padding):
 
     # Extract patch
@@ -42,6 +41,7 @@ class SharedConvs(tf.keras.layers.Layer):
         self.b = self.add_weight(shape=b.shape, trainable=True)
         self.b.assign(b)
 
+    @tf.function(input_signature=[tf.TensorSpec(shape=(None, None, None, 32), dtype=tf.float32)])
     def call(self, inputs):
         x = inputs
         
@@ -76,6 +76,7 @@ class MyModel(tf.keras.Model):
         self.dense5 = tf.keras.layers.Dense(10)
         self.act5 = tf.keras.layers.Activation("softmax")
 
+    @tf.function(input_signature=[tf.TensorSpec(shape=(None, 28, 28, 1), dtype=tf.float32)])
     def call(self, inputs):
         x = inputs
 

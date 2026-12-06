@@ -27,6 +27,7 @@ class SharedWeights(tf.keras.layers.Layer):
 
         super().build(input_shape)
 
+    @tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32)])
     def call(self, inputs):
         return [self.w, self.b]
         
@@ -45,6 +46,7 @@ class MyConv2D(tf.keras.layers.Layer):
 
         super().build(input_shape)
         
+    @tf.function
     def call(self, input_data):
 
         inputs, w, b = input_data

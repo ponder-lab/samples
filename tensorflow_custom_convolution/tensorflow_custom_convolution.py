@@ -31,6 +31,7 @@ class MyConv2D(tf.keras.layers.Layer):
 
         super().build(input_shape)
 
+    @tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32)])
     def call(self, inputs):
 
         # Extract patch
