@@ -27,7 +27,7 @@ class SharedWeights(tf.keras.layers.Layer):
 
         super().build(input_shape)
 
-    @tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32)])
+    @tf.function(reduce_retracing=True)
     def call(self, inputs):
         return [self.w, self.b]
         

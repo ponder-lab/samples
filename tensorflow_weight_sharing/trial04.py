@@ -27,7 +27,7 @@ class SharedWeights(tf.keras.layers.Layer):
 
         super().build(input_shape)
 
-    @tf.function(input_signature=[tf.TensorSpec(shape=(None, None, None, 32), dtype=tf.float32)])
+    @tf.function(reduce_retracing=True)
     def call(self, input_data):
         return [self.w, self.b]
 
@@ -108,7 +108,7 @@ class MyModel(tf.keras.Model):
         self.dense5 = tf.keras.layers.Dense(10)
         self.act5 = tf.keras.layers.Activation("softmax")
 
-    @tf.function(input_signature=[tf.TensorSpec(shape=(None, 28, 28, 1), dtype=tf.float32)])
+    @tf.function(reduce_retracing=True)
     def call(self, inputs):
         x = inputs
 

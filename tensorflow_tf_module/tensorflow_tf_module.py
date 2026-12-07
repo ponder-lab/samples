@@ -18,7 +18,7 @@ class my_dense(tf.Module):
                                  name="w")
             self.b = tf.Variable(tf.zeros((odim,)), name="b")
 
-    @tf.function(input_signature=[tf.TensorSpec(shape=(None, None), dtype=tf.float32)])
+    @tf.function(reduce_retracing=True)
     def __call__(self, idata):
         return tf.linalg.matmul(idata, self.w) + self.b
 
