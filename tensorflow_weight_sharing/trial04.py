@@ -27,6 +27,7 @@ class SharedWeights(tf.keras.layers.Layer):
 
         super().build(input_shape)
 
+    @tf.function
     def call(self, input_data):
         return [self.w, self.b]
 
@@ -52,6 +53,7 @@ class MyConv2D(tf.keras.layers.Layer):
 
         super().build(input_shape)
         
+    @tf.function
     def call(self, input_data):
 
         inputs, w, b = input_data
@@ -106,6 +108,7 @@ class MyModel(tf.keras.Model):
         self.dense5 = tf.keras.layers.Dense(10)
         self.act5 = tf.keras.layers.Activation("softmax")
 
+    @tf.function
     def call(self, inputs):
         x = inputs
 
