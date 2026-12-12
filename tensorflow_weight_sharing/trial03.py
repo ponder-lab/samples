@@ -2,8 +2,6 @@
 
 import numpy as np
 import tensorflow as tf
-from scripts.utils import write_csv
-import timeit
 
 @tf.function
 def my_conv2d(inputs, w, b, kernel_size, strides, padding):
@@ -101,6 +99,8 @@ model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=
 model.build(x_train.shape)
 model.summary()
 
+from scripts.utils import write_csv
+import timeit
 start_time = timeit.default_timer()
 model.fit(x_train, y_train,
           batch_size=100, epochs=1, verbose=1,
