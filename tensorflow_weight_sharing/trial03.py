@@ -2,6 +2,8 @@
 
 import numpy as np
 import tensorflow as tf
+from scripts.utils import write_csv
+import timeit
 
 def my_conv2d(inputs, w, b, kernel_size, strides, padding):
 
@@ -100,6 +102,11 @@ model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=
 model.build(x_train.shape)
 model.summary()
 
+start_time = timeit.default_timer()
 model.fit(x_train, y_train,
           batch_size=100, epochs=1, verbose=1,
           validation_split=0.1)
+time = timeit.default_timer() - start_time
+# The training accuracy and loss of the last epoch (model.history, the History callback fit attaches).
+write_csv(__file__, len(model.history.epoch), model.history.history['accuracy'][-1],
+          model.history.history['loss'][-1], time)
