@@ -5,6 +5,7 @@ import numpy as np
 import tensorflow as tf
 import tensorflow.keras as keras
 import timeit
+from scripts.utils import write_csv
 
 class MyModel(keras.Model):
     def __init__(self):
@@ -120,6 +121,8 @@ model.set_weights(min_weights)
 for test_images, test_labels in test_ds:
     test_step(model, test_loss, test_accuracy, test_images, test_labels)
 
+write_csv(__file__, EPOCHS, float(test_accuracy.result()), float(test_loss.result()),
+          timeit.default_timer() - start_time - skipped_time)
 print("Elapsed time: ", timeit.default_timer() - start_time - skipped_time)
 print("Test Loss: {:.4f}, Test Accuracy: {:.4f}".format(test_loss.result(), test_accuracy.result()))
 
