@@ -3,6 +3,7 @@
 import numpy as np
 import tensorflow as tf
 
+@tf.function
 def my_conv2d(inputs, w, b, kernel_size, strides, padding):
 
     # Extract patch
