@@ -63,6 +63,7 @@ import matplotlib.pyplot as plt
 # tfds.show_examples(datasets["train"], info)
 
 # map to same size
+@tf.function
 def transform_img(image, label):
     image = tf.cast(image, tf.float32) / 255
     if tf.shape(image)[0] < tf.shape(image)[1]:
